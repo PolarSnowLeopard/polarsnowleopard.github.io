@@ -1,0 +1,21 @@
+# Legacy Pages (Deploy from branch main) does not always rebuild after large repo changes.
+# This workflow requests a new Pages build on each push to main.
+name: Trigger Pages rebuild
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  request-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request GitHub Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
