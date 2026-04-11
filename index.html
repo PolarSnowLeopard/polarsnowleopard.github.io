@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+
+<head>
+  <title>Fanyu Zhao's Homepage</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fanyu Zhao is a Master's student at Fudan University, working on AI Agents and 3D point cloud analysis.">
+  <meta name="keywords" content="Fanyu Zhao, 赵梵宇, AI Agent, MCP, Fudan University, LLM">
+  <meta name="author" content="Fanyu Zhao" />
+  <link rel="stylesheet" href="w3.css">
+  <link rel="stylesheet" href="stylesheet.css">
+  <style>
+    .w3-sidebar a { font-family: "Roboto", sans-serif; }
+    body, h2, h3, h5, h6, .w3-wide { font-family: "Montserrat", sans-serif; }
+    h1 { font-family: "Brush Script MT", "Segoe Script", cursive, sans-serif; }
+    h4 { font-family: "Copperplate", "Palatino Linotype", serif; }
+  </style>
+</head>
+
+<body class="w3-content" style="max-width:1000px">
+
+<nav class="w3-sidebar w3-bar-block w3-black w3-collapse w3-top w3-right" style="z-index:3;width:150px" id="mySidebar">
+  <div class="w3-container w3-display-container w3-padding-16">
+    <h3><b>ZHAO</b></h3>
+  </div>
+  <div class="w3-padding-64 w3-text-light-grey w3-large" style="font-weight:bold">
+    <a href="#home" class="w3-bar-item w3-button">About</a>
+    <a href="#news" class="w3-bar-item w3-button">News</a>
+    <a href="#publications" class="w3-bar-item w3-button">Publications</a>
+    <a href="#projects" class="w3-bar-item w3-button">Projects</a>
+  </div>
+</nav>
+
+<header class="w3-bar w3-top w3-hide-large w3-black w3-xlarge">
+  <div class="w3-bar-item w3-padding-24">FANYU</div>
+  <a href="javascript:void(0)" class="w3-bar-item w3-button w3-padding-24 w3-right" onclick="w3_open()"><b>≡</b></a>
+</header>
+
+<div class="w3-overlay w3-hide-large" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
+
+<div class="w3-main" style="margin-left:150px">
+  <div class="w3-hide-large" style="margin-top:83px"></div>
+
+  <div class="w3-container w3-center w3-padding-32" id="home">
+    <img style="width: 80%; max-width: 320px" alt="profile photo" src="images/fanyu.jpg">
+    <h1>Fanyu Zhao</h1>
+    <h4>赵梵宇</h4>
+    <p class="w3-justify" style="width:100%; border:0; margin-right:auto; margin-left:auto; max-width:600px">
+      I am a first-year Master's student at the <a href="https://cs.fudan.edu.cn/">School of Computer Science and Technology</a>,
+      <a href="https://www.fudan.edu.cn/">Fudan University</a>, advised by
+      <a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">Prof. Yinsheng Li</a>.
+      I received my B.S. in Pharmacy from Fudan University in 2024.
+      My research interests include <b>AI Agents</b> (tool use, MCP, multi-agent systems, evaluation),
+      <b>few-shot 3D point cloud segmentation</b>, and <b>AI for science</b> (e.g., GNNs for molecular/crystal tasks).
+    </p>
+    <p class="w3-center">
+      <a href="mailto:fyzhao20@fudan.edu.cn">Email</a> &nbsp;/&nbsp;
+      <a href="https://github.com/PolarSnowLeopard">GitHub</a> &nbsp;/&nbsp;
+      <a href="https://scholar.google.com/citations?user=pqDZSSUAAAAJ">Google Scholar</a>
+    </p>
+  </div>
+
+  <div class="w3-container w3-light-grey w3-padding-32" id="news">
+    <h1>News</h1>
+    <ul class="w3-left-align" style="max-width:700px;margin-left:auto;margin-right:auto">
+      <li>(2026) Internship at A3 Lab (KuaKua Technology × Fudan), working on <a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a>.</li>
+      <li>(2026) Our paper on uncertainty-aware prototype learning for few-shot point cloud segmentation is accepted to <b>ICASSP 2026</b> (<b>Oral</b>).</li>
+      <li>(2026) Our paper HOP3D is accepted to <b>ICME 2026</b>.</li>
+    </ul>
+  </div>
+
+  <div class="w3-container w3-padding-32" id="publications">
+    <h1>Publications</h1>
+    <p class="w3-text-grey w3-small">* Co-first author</p>
+
+    <h4>Accepted / Published</h4>
+    <p class="w3-justify" style="max-width:800px">
+      <b>Uncertainty-aware Prototype Learning with Variational Inference for Few-shot Point Cloud Segmentation</b><br>
+      Y. Zhao*, <b>F. Zhao</b>*, Y. Li. <i>ICASSP 2026</i> (Oral).<br><br>
+
+      <b>HOP3D: Learning Hierarchical Orthogonal Prototypes for Generalized Few-Shot 3D Point Cloud Segmentation</b><br>
+      Y. Zhao*, <b>F. Zhao</b>*, Z. Zhang, S. Wu, Y. Lin, Y. Li. <i>ICME 2026</i>.<br><br>
+
+      <b>Population Pharmacokinetics and Thrombocytopenia Risk Assessment of Linezolid in Liver Transplant Recipients</b><br>
+      X. Shi*, W. Yang*, <b>F. Zhao</b>, et al. <i>Journal of Antimicrobial Chemotherapy</i>, 2025.
+    </p>
+
+    <h4>Under Review / In Preparation</h4>
+    <p class="w3-justify" style="max-width:800px">
+      <b>Uncertainty Gates the Gradient: Adaptive Updates for Generalized Few-Shot 3D Segmentation</b><br>
+      Y. Zhao*, <b>F. Zhao</b>*, et al. <i>ICML 2026</i> (under review).<br><br>
+
+      <b>MCC-GCN: Leveraging Graph Convolutional Networks for Multicomponent Crystal Classification</b><br>
+      Y. Deng, <b>F. Zhao</b>, et al. <i>Nature Methods</i> (under review).<br><br>
+
+      <b>MCP-EvolBench: Evaluating MCP Service Quality through Agent-Oriented Interaction Gulf Analysis</b><br>
+      <b>F. Zhao</b>*, et al. Target <i>NeurIPS 2026</i> (in preparation).
+    </p>
+  </div>
+
+  <div class="w3-container w3-light-grey w3-padding-32" id="projects">
+    <h1>Projects</h1>
+    <p class="w3-justify" style="max-width:800px">
+      <b><a href="https://github.com/fdueblab/Micro-Agent">Micro-Agent</a></b> — Lightweight AI agent framework for vertical domains (ReAct, RAG, MCP, skills). Used in national key R&amp;D deployments; demo: <a href="https://fdueblab.cn">fdueblab.cn</a>.<br><br>
+      <b>MCP-EvolBench</b> — Benchmark and evaluation pipeline for agent-facing MCP service quality (Availability / Usability / Utility).<br><br>
+      <b><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></b> — Open general-purpose agent; I contributed to execution-efficiency optimizations during my internship.
+    </p>
+  </div>
+
+  <div class="w3-container w3-padding-32 w3-center w3-small">
+    <p>
+      Site layout adapted from <a href="https://github.com/Youchaoqun/mainpage">Youchaoqun/mainpage</a>
+      (<a href="https://chaoqunyou.com/">Chaoqun You</a>).
+    </p>
+  </div>
+
+</div>
+
+<script>
+function w3_open() {
+  document.getElementById("mySidebar").style.display = "block";
+  document.getElementById("myOverlay").style.display = "block";
+}
+function w3_close() {
+  document.getElementById("mySidebar").style.display = "none";
+  document.getElementById("myOverlay").style.display = "none";
+}
+</script>
+</body>
+</html>
