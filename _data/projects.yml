@@ -1,0 +1,17 @@
+- name: RPMem
+  en: Recurrent parametric memory for LLM agents. I led method design, implementation, experiments, and paper writing, compiling cross-session experience into fixed-size LoRA states.
+  zh: 面向 LLM 智能体的递归参数化记忆。我主导方法设计、系统实现、实验评测及论文撰写，将跨会话经验编译为固定尺寸的 LoRA 状态。
+- name: MemCalib
+  en: Benchmarking memory use in LLM agents. I primarily built the atomic-proposition-level dataset and benchmark for evaluating memory overuse and underuse.
+  zh: 面向 LLM 智能体的记忆使用评测。我主要负责原子命题级数据集与 benchmark 构建，评估记忆的过度使用和使用不足。
+- name: Micro-Agent
+  url: https://github.com/fdueblab/Micro-Agent
+  en: Lightweight AI agent framework for vertical domains, supporting ReAct, RAG, MCP, and skills. Used in national key R&D deployments.
+  zh: 面向垂直领域的轻量级智能体框架，支持 ReAct、RAG、MCP 和 skills，应用于国家重点研发计划项目。
+- name: AMQ-Bench
+  en: Benchmark and evaluation pipeline for agent-facing MCP service quality, covering Availability, Usability, and Utility.
+  zh: 面向智能体的 MCP 服务质量基准与评测流程，涵盖可用性（Availability）、易用性（Usability）和效用（Utility）。
+- name: GenericAgent
+  url: https://github.com/lsdefine/GenericAgent
+  en: Open general-purpose agent. I contributed execution-efficiency optimizations during my internship at A3 Lab.
+  zh: 开源通用智能体。我在 A3 Lab 实习期间参与执行效率优化。

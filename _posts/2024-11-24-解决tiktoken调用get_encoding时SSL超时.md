@@ -10,14 +10,18 @@ author: PolarSnowLeopard
 
 最近在看*Build a Large Language Model (From Scratch)* 这本书。在该书的第二章中，作者尝试使用`tiktoken`库构建一个tokenizer。然而，当我执行以下代码时，程序报错。
 
+{% raw %}
 ```python
 import tiktoken
 tokenizer = tiktoken.get_encoding("gpt2")
 ```
+{% endraw %}
 
+{% raw %}
 ```shell
 ConnectTimeout: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/gpt2.tiktoken (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7fd41b819630>, 'Connection to openaipublic.blob.core.windows.net timed out. (connect timeout=None)'))
 ```
+{% endraw %}
 
 这个错误的根本原因是构建tokenizer时`tiktoken`库尝试下载词表文件遇到网络问题而失败。一个可行的解决方案时先手动下载文件到本地，然后让`tiktoken`直接从本地文件读取数据并构建tokenizer。
 
@@ -29,6 +33,7 @@ ConnectTimeout: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', p
 
 
 
+{% raw %}
 ```python
 import tiktoken_ext.openai_public
 import inspect
@@ -39,9 +44,11 @@ print(dir(tiktoken_ext.openai_public))
 print(inspect.getsource(tiktoken_ext.openai_public.gpt2))
 # The URL should be in the 'load_tiktoken_bpe function call'
 ```
+{% endraw %}
 
 运行结果：
 
+{% raw %}
 ```shell
 ['ENCODING_CONSTRUCTORS', 'ENDOFPROMPT', 'ENDOFTEXT', 'FIM_MIDDLE', 'FIM_PREFIX', 'FIM_SUFFIX', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'cl100k_base', 'data_gym_to_mergeable_bpe_ranks', 'gpt2', 'load_tiktoken_bpe', 'o200k_base', 'p50k_base', 'p50k_edit', 'r50k_base']
 def gpt2():
@@ -62,6 +69,7 @@ def gpt2():
         "special_tokens": {ENDOFTEXT: 50256},
     }
 ```
+{% endraw %}
 
 
 
@@ -75,6 +83,7 @@ def gpt2():
 
 新建一个文件夹`.tiktoken`，将下载的词表文件复制至该文件夹。重命名各文件，新的文件值可以通过执行以下代码获取。`blobpath`是步骤1中获取的该文件对应的url值。
 
+{% raw %}
 ```python
 import hashlib
 
@@ -82,9 +91,11 @@ blobpath = "your_blob_url_here"
 cache_key = hashlib.sha1(blobpath.encode()).hexdigest()
 print(cache_key)
 ```
+{% endraw %}
 
 比如对于我刚刚下载的`encoder.json`文件，结果如下：
 
+{% raw %}
 ```python
 import hashlib
 
@@ -92,10 +103,13 @@ blobpath = "https://openaipublic.blob.core.windows.net/gpt-2/encodings/main/enco
 cache_key = hashlib.sha1(blobpath.encode()).hexdigest()
 print(cache_key)
 ```
+{% endraw %}
 
+{% raw %}
 ```shell
 6c7ea1a7e38e3a7f062df639a5b80947f075ffe6
 ```
+{% endraw %}
 
 于是将`encoder.json`重命名为`6c7ea1a7e38e3a7f062df639a5b80947f075ffe6`（注意，重命名后的文件不带.json后缀）。
 
@@ -105,6 +119,7 @@ print(cache_key)
 
 执行以下代码，指定tiktoken cache为`.titoken`文件夹。注意，每次使用tiktoken库时都要运行下述代码。
 
+{% raw %}
 ```python
 import os
 
@@ -114,6 +129,7 @@ os.environ["TIKTOKEN_CACHE_DIR"] = tiktoken_cache_dir
 # validate
 assert os.path.exists(os.path.join(tiktoken_cache_dir, cache_key))
 ```
+{% endraw %}
 
 
 
@@ -121,14 +137,18 @@ assert os.path.exists(os.path.join(tiktoken_cache_dir, cache_key))
 
 现在应该可以正常使用tiktoken库构建tokenizer。
 
+{% raw %}
 ```python
 encoding = tiktoken.get_encoding("gpt2")
 encoding.encode("Hello, world")
 ```
+{% endraw %}
 
+{% raw %}
 ```shell
 [15496, 11, 995]
 ```
+{% endraw %}
 
 
 

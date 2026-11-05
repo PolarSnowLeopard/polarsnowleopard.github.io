@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign t = site.data.i18n[page.lang] %}{% assign p = site.data.profile[page.lang] %}
+{% include language-switch.html %}
+<div class="academic">
+<section class="profile" id="home">
+  <img class="portrait" src="{{ site.data.profile.photo | relative_url }}" width="216" height="264" alt="{{ t.name }}">
+  <div class="profile-copy"><h1>{{ t.name }}</h1><p class="role">{{ p.role }}</p><p class="interests">{{ p.interests }}</p>
+  <p>{{ p.bio }}</p><p>{{ p.research }}</p><p>{{ p.internship }}</p>
+  <div class="profile-links"><a href="mailto:{{ site.data.profile.email }}">Email</a><a href="{{ site.data.profile.github }}">GitHub</a><a href="{{ site.data.profile.scholar }}">Google Scholar</a></div></div>
+</section>
+<section class="home-section" id="news"><h2>{{ t.news }}</h2><ul class="news-list">{% for item in site.data.news %}<li><time>{{ item.date }}</time><div>{{ item[page.lang] }}</div></li>{% endfor %}</ul></section>
+<section class="home-section" id="publications"><h2>{{ t.publications }}</h2><p class="muted small">{{ t.cofirst }}</p>
+{% assign statuses = 'accepted,review,submitted' | split: ',' %}{% for status in statuses %}
+  <h3 class="group-heading">{{ t[status] }}</h3><ol class="publications">{% for paper in site.data.publications %}{% if paper.status == status %}<li><h4>{{ paper.title }}</h4><p>{{ paper.authors }}</p>{% if paper.venue %}<p class="venue">{{ paper.venue }}</p>{% endif %}</li>{% endif %}{% endfor %}</ol>
+{% endfor %}</section>
+<section class="home-section" id="projects"><h2>{{ t.projects }}</h2><dl class="projects">{% for project in site.data.projects %}<div><dt>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</dt><dd>{{ project[page.lang] }}</dd></div>{% endfor %}</dl></section>
+<section class="home-section"><div class="section-heading"><h2>{{ t.latest }}</h2><a href="{{ '/' | append: page.lang | append: '/blog/' | relative_url }}">{{ t.all_posts }}</a></div>
+{% assign posts = site.posts | where: 'lang', page.lang %}{% for post in posts limit:3 %}{% include post-row.html %}{% endfor %}
+{% if posts.size == 0 %}<p>{{ t.untranslated }} <a href="{{ '/zh/blog/' | relative_url }}">{{ t.original }}</a></p>{% endif %}</section>
+</div>

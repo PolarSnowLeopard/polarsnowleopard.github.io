@@ -1,0 +1,24 @@
+{% assign locale = page.lang | default: 'en' %}{% assign t = site.data.i18n[locale] %}
+{% assign home = '/' | append: locale | append: '/' %}
+<aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
+  <header class="profile-wrapper">
+    <a href="{{ home | relative_url }}" id="avatar" class="rounded-circle"><img src="{{ site.avatar | relative_url }}" width="112" height="112" alt="{{ t.name }}"></a>
+    <h1 class="site-title"><a href="{{ home | relative_url }}">{% if locale == 'zh' %}瀚海雪豹{% else %}PolarSnowLeopard{% endif %}</a></h1>
+    <p class="site-subtitle fst-italic mb-0">{% if locale == 'zh' %}{{ site.tagline }}{% else %}Research, practice, and reflections{% endif %}</p>
+  </header>
+  <nav class="flex-column flex-grow-1 w-100 ps-0" aria-label="{{ t.home }}">
+    <ul class="nav">
+    {% assign entries = 'home,blog,categories,tags,archives' | split: ',' %}{% assign icons = 'fa-user-graduate,fa-home,fa-stream,fa-tags,fa-archive' | split: ',' %}
+    {% for entry in entries %}
+      {% assign url = home | append: entry | append: '/' %}{% if entry == 'home' %}{% assign url = home %}{% endif %}
+      <li class="nav-item{% if page.url == url %} active{% endif %}"><a href="{{ url | relative_url }}" class="nav-link" {% if page.url == url %}aria-current="page"{% endif %}><i class="fa-fw fas {{ icons[forloop.index0] }}"></i><span>{{ t[entry] | upcase }}</span></a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+  <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+    <button type="button" class="btn btn-link nav-link" id="mode-toggle" aria-label="{% if locale == 'zh' %}切换深浅色{% else %}Switch color mode{% endif %}"><i class="fas fa-adjust"></i></button><span class="icon-border"></span>
+    <a href="{{ site.data.profile.github }}" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="mailto:{{ site.data.profile.email }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="{{ home | append: 'feed.xml' | relative_url }}" aria-label="RSS"><i class="fas fa-rss"></i></a>
+  </div>
+</aside>

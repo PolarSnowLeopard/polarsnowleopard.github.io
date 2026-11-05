@@ -1,0 +1,42 @@
+/* Only bilingual controls and the academic page extend Chirpy's own styles. */
+.locale-switch { min-height: 24px; text-align: right; }
+#sidebar .site-title { font-size: 1.65rem; overflow-wrap: anywhere; }
+#topbar-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+main { min-width: 0; }
+.academic .profile { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; align-items: start; }
+.academic .portrait { width: 140px; height: 174px; object-fit: cover; border-radius: 4px; }
+.academic h1 { font-size: 2rem; margin: 0 0 8px; }
+.academic h2 { font-size: 1.5rem; }
+.academic h3 { font-size: 1.1rem; }
+.academic h4 { font-size: 1.05rem; margin-bottom: 6px; }
+.academic .role, .academic .muted, .academic time { color: var(--text-muted-color); }
+.academic .interests { font-size: .9rem; }
+.academic .profile-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.academic .home-section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--main-border-color); }
+.academic .news-list { list-style: none; padding: 0; }
+.academic .news-list li { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 14px; margin-bottom: 14px; }
+.academic .group-heading { margin: 26px 0 16px; color: var(--text-muted-color); }
+.academic .publications { list-style: none; padding: 0; }
+.academic .publications li { margin-bottom: 22px; }
+.academic .publications p { margin: 3px 0; font-size: .9rem; }
+.academic .venue { font-style: italic; color: var(--link-color); }
+.academic .projects dt { font-weight: 600; }
+.academic .projects dd { margin: 5px 0 20px; }
+.academic .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.academic .post-row { margin: 20px 0; }
+.academic .post-row h2 { font-size: 1.1rem; margin: 6px 0; }
+.academic .post-row p { margin-bottom: 6px; }
+.academic .post-tags { display: flex; flex-wrap: wrap; gap: 12px; font-size: .85rem; }
+.academic .profile-copy { min-width: 0; }
+.prose > h1:first-child { display: none; }
+.taxonomy-group { scroll-margin-top: 80px; margin-top: 28px; }
+.taxonomy-group h2 { font-size: 1.25rem; }
+.taxonomy-group li { margin: 12px 0; }
+.taxonomy-group time { margin-right: 12px; font-size: .85rem; color: var(--text-muted-color); }
+@media (max-width: 575px) {
+  .academic .profile { grid-template-columns: 1fr; }
+  .academic .portrait { width: 120px; height: 150px; }
+  .academic .news-list li { grid-template-columns: 1fr; gap: 4px; }
+  .academic .section-heading { flex-wrap: wrap; }
+  .academic, main > article { overflow-wrap: anywhere; }
+}

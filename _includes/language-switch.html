@@ -1,0 +1,5 @@
+<div class="locale-switch mb-4 text-end small">
+{% if page.alternate_url %}
+<a class="language" href="{{ page.alternate_url | relative_url }}" hreflang="{% if page.lang == 'zh' %}en{% else %}zh{% endif %}"><i class="fas fa-language me-1" aria-hidden="true"></i>{% if page.lang == 'zh' %}English{% else %}中文{% endif %}</a>
+{% else %}<span class="text-muted">{{ site.data.i18n[page.lang].untranslated }}</span>{% endif %}
+</div>

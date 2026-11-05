@@ -1,0 +1,7 @@
+{% assign posts = site.posts | where: 'lang', page.lang | sort: 'date' %}
+{% assign previous_post = nil %}{% assign next_post = nil %}
+{% for post in posts %}{% if post.url == page.url %}{% unless forloop.first %}{% assign previous_index = forloop.index0 | minus: 1 %}{% assign previous_post = posts[previous_index] %}{% endunless %}{% unless forloop.last %}{% assign next_index = forloop.index0 | plus: 1 %}{% assign next_post = posts[next_index] %}{% endunless %}{% endif %}{% endfor %}
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+{% if previous_post %}<a class="btn btn-outline-primary" href="{{ previous_post.url | relative_url }}" aria-label="{{ site.data.locales[include.lang].post.button.previous }}"><p>{{ previous_post.title }}</p></a>{% else %}<div class="btn btn-outline-primary disabled"><p>-</p></div>{% endif %}
+{% if next_post %}<a class="btn btn-outline-primary" href="{{ next_post.url | relative_url }}" aria-label="{{ site.data.locales[include.lang].post.button.next }}"><p>{{ next_post.title }}</p></a>{% else %}<div class="btn btn-outline-primary disabled"><p>-</p></div>{% endif %}
+</nav>

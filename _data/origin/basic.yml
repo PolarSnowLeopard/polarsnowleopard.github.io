@@ -1,0 +1,22 @@
+webfonts: /assets/vendor/chirpy/fonts.css
+fontawesome:
+  css: /assets/vendor/chirpy/fontawesome/css/all.min.css
+toc:
+  css: /assets/vendor/chirpy/tocbot/tocbot.min.css
+  js: /assets/vendor/chirpy/tocbot/tocbot.min.js
+search:
+  js: /assets/vendor/chirpy/search.min.js
+dayjs:
+  js:
+    common: /assets/vendor/chirpy/dayjs/dayjs.min.js
+    locale: /assets/vendor/chirpy/dayjs/locale/:LOCALE.js
+    relativeTime: /assets/vendor/chirpy/dayjs/plugin/relativeTime.js
+    localizedFormat: /assets/vendor/chirpy/dayjs/plugin/localizedFormat.js
+glightbox:
+  css: /assets/vendor/chirpy/glightbox/glightbox.min.css
+  js: /assets/vendor/chirpy/glightbox/glightbox.min.js
+lazy-polyfill:
+  css: /assets/vendor/chirpy/lazy/loading-attribute-polyfill.min.css
+  js: /assets/vendor/chirpy/lazy/loading-attribute-polyfill.umd.min.js
+clipboard:
+  js: /assets/vendor/chirpy/clipboard.min.js

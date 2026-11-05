@@ -1,0 +1,31 @@
+- title: 'Uncertainty-aware Prototype Learning with Variational Inference for Few-shot Point Cloud Segmentation'
+  authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, Y. Li.'
+  venue: ICASSP 2026 (Oral)
+  status: accepted
+- title: 'HOP3D: Learning Hierarchical Orthogonal Prototypes for Generalized Few-Shot 3D Point Cloud Segmentation'
+  authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, Z. Zhang, S. Wu, Y. Lin, Y. Li.'
+  venue: ICME 2026
+  status: accepted
+- title: 'Population Pharmacokinetics and Thrombocytopenia Risk Assessment of Linezolid in Liver Transplant Recipients'
+  authors: 'X. Shi*, W. Yang*, <strong>F. Zhao</strong>, et al.'
+  venue: Journal of Antimicrobial Chemotherapy, 2025
+  status: accepted
+- title: 'MCC-GCN: Leveraging Graph Convolutional Networks for Multicomponent Crystal Classification'
+  authors: 'Y. Deng, <strong>F. Zhao</strong>, X. Zhou, et al.'
+  venue: Nature Methods
+  status: review
+- title: 'RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LM Agents'
+  authors: '<strong>F. Zhao*</strong>, R. Cao, L. Dong, F. Yao, J. Xu, G. Jiang, H. Zhang, Y. Zhao, Y. Li.'
+  status: submitted
+- title: 'MemCalib: Benchmarking and Optimizing Memory Use in LLM Agents'
+  authors: 'R. Cao*, <strong>F. Zhao*</strong>, F. Yao, L. Dong, J. Xu, G. Jiang, Y. Zhao, H. Zhang, L. Xiao.'
+  status: submitted
+- title: 'Do 3D Large Language Models Really Use 3D Evidence?'
+  authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, H. Zhang, Y. Lin, Y. Hou, B. Wu, R. Cao, L. Xiao, Y. Li.'
+  status: submitted
+- title: 'Uncertainty Gates the Gradient: Adaptive Updates for Generalized Few-Shot 3D Segmentation'
+  authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, S. Wu, H. Zhang, R. Cao, Y. Li.'
+  status: submitted
+- title: 'AMQ-Bench: Agent-Oriented MCP Quality Benchmark'
+  authors: '<strong>F. Zhao*</strong>, Y. Zhao, H. Zhang, Y. Lin, S. Wu, R. Cao, Y. Li.'
+  status: submitted

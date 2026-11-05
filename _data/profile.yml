@@ -1,0 +1,22 @@
+email: fyzhao20@fudan.edu.cn
+github: https://github.com/PolarSnowLeopard
+scholar: https://scholar.google.com/citations?user=pqDZSSUAAAAJ
+photo: /assets/images/profile/fanyu.jpg
+en:
+  role: PhD student, Fudan University
+  interests: LLM Agents · 3D Point Cloud Segmentation
+  bio: >-
+    I am a first-year doctoral student in Electronic Information at <a href="https://www.fudan.edu.cn/">Fudan University</a>, advised by <a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">Assoc. Prof. Yinsheng Li</a>. I have been in Fudan's integrated master's-doctoral program since 2024 and received my B.S. in Pharmacy from Fudan University in 2024.
+  research: >-
+    My research focuses on <strong>LLM Agents</strong> and <strong>3D point cloud segmentation</strong>, with recent work on long-term agent memory and model post-training.
+  internship: >-
+    Since May 2026, I have been an algorithm intern with the medical foundation model team in Alibaba's Qwen division, working on on-policy distillation for medical dialogue models and long-term agent memory.
+zh:
+  role: 复旦大学 · 博士研究生
+  interests: LLM Agents · 3D 点云分割
+  bio: >-
+    我是<a href="https://www.fudan.edu.cn/">复旦大学</a>电子信息专业博士一年级学生，导师为<a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">李银胜副教授</a>。2024 年起在复旦大学硕博连读，同年获得复旦大学药学学士学位。
+  research: >-
+    我的研究方向是 <strong>LLM Agents</strong> 和 <strong>3D 点云分割</strong>，近期主要关注智能体长期记忆与大模型后训练。
+  internship: >-
+    自 2026 年 5 月起，我在阿里巴巴千问事业部医疗基模团队担任算法实习生，参与医疗对话模型在线策略蒸馏与智能体长期记忆研究。

@@ -1,0 +1,52 @@
+en:
+  name: Fanyu Zhao
+  other_name: 赵梵宇
+  home: Home
+  blog: Blog
+  blog_name: PolarSnowLeopard's Blog
+  publications: Publications
+  projects: Projects
+  news: News
+  latest: Recent writing
+  all_posts: All posts
+  tags: Tags
+  categories: Categories
+  archives: Archives
+  search: Search articles
+  empty: No matching articles.
+  toc: On this page
+  back: Back to blog
+  cofirst: "* Co-first author"
+  accepted: Accepted / Published
+  review: Under Review
+  submitted: Submitted Manuscripts
+  original: Chinese original
+  historical: "Archive note: this article records the software versions and experiments from its original publication date."
+  untranslated: An English translation is not available yet.
+  skip: Skip to content
+zh:
+  name: 赵梵宇
+  other_name: Fanyu Zhao
+  home: 主页
+  blog: 博客
+  blog_name: 瀚海雪豹的博客
+  publications: 论文发表
+  projects: 研究与项目
+  news: 近期动态
+  latest: 最近文章
+  all_posts: 全部文章
+  tags: 标签
+  categories: 分类
+  archives: 归档
+  search: 搜索文章
+  empty: 没有找到匹配的文章。
+  toc: 本文目录
+  back: 返回博客
+  cofirst: "* 共同一作"
+  accepted: 已录用 / 已发表
+  review: 在审
+  submitted: 在投
+  original: 中文原文
+  historical: 本文为历史记录，软件版本及实验情况以原始发表日期为准。
+  untranslated: 暂无中文译文。
+  skip: 跳至正文

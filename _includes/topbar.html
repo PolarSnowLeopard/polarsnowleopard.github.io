@@ -1,0 +1,9 @@
+{% assign locale = page.lang | default: 'en' %}{% assign t = site.data.i18n[locale] %}{% assign home = '/' | append: locale | append: '/' %}
+<header id="topbar-wrapper" aria-label="Top Bar"><div id="topbar" class="d-flex align-items-center justify-content-between px-lg-3 h-100">
+  <nav id="breadcrumb" aria-label="Breadcrumb"><span><a href="{{ home | relative_url }}">{{ t.home }}</a></span>{% if page.section == 'blog' %}<span><a href="{{ home | append: 'blog/' | relative_url }}">{{ t.blog }}</a></span>{% if page.view != 'blog' %}<span>{{ page.title }}</span>{% endif %}{% endif %}</nav>
+  <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="{% if locale == 'zh' %}打开导航{% else %}Open navigation{% endif %}"><i class="fas fa-bars fa-fw"></i></button>
+  <div id="topbar-title">{% if page.section == 'home' %}{{ t.name }}{% else %}{{ t.blog }}{% endif %}</div>
+  <button type="button" id="search-trigger" class="btn btn-link" aria-label="{{ t.search }}"><i class="fas fa-search fa-fw"></i></button>
+  <search id="search" class="align-items-center ms-3 ms-lg-0"><i class="fas fa-search fa-fw"></i><input class="form-control" id="search-input" type="search" aria-label="{{ t.search }}" autocomplete="off" placeholder="{{ site.data.locales[include.lang].search.hint }}..."></search>
+  <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">{{ site.data.locales[include.lang].search.cancel }}</button>
+</div></header>

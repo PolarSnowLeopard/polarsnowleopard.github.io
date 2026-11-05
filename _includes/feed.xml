@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ page.lang }}">
+<title>{{ site.data.i18n[page.lang].blog_name | xml_escape }}</title>
+<link href="{{ '/' | append: page.lang | append: '/blog/' | absolute_url }}"/>
+<link href="{{ page.url | absolute_url }}" rel="self"/>
+<id>{{ '/' | append: page.lang | append: '/blog/' | absolute_url }}</id>
+{% assign posts = site.posts | where: 'lang', page.lang %}
+<updated>{{ posts.first.date | default: site.time | date_to_xmlschema }}</updated>
+<author><name>Fanyu Zhao</name></author>
+{% for post in posts limit:20 %}<entry><title>{{ post.title | xml_escape }}</title><link href="{{ post.url | absolute_url }}"/><id>{{ post.url | absolute_url }}</id><updated>{{ post.date | date_to_xmlschema }}</updated><summary>{{ post.summary | xml_escape }}</summary></entry>{% endfor %}
+</feed>

@@ -1,0 +1,20 @@
+- file: 2024-11-24-解决tiktoken调用get_encoding时SSL超时.md
+  key: tiktoken-offline
+  old_slug: 解决tiktoken调用get_encoding时SSL超时
+  en_title: Fixing tiktoken download timeouts with an offline cache
+  summary: 下载词表、配置本地缓存，解决 tiktoken 初始化时的网络超时。
+- file: 2024-12-02-dify部署.md
+  key: deploying-dify
+  old_slug: dify部署
+  en_title: Deploying Dify with Nginx and HTTPS
+  summary: 腾讯云上的 Dify 部署，以及域名、证书和 Nginx 反向代理配置。
+- file: 2024-12-09-GraphRAG踩坑记录.md
+  key: graphrag-notes
+  old_slug: GraphRAG踩坑记录
+  en_title: GraphRAG setup notes and Chinese-language adaptation
+  summary: GraphRAG 0.1.1 的索引构建、中文适配与 Neo4j 可视化实践。
+- file: '2024-12-16-在CFFF云平台使用LLaMA_Factory部署及微调Qwen7B .md'
+  key: qwen-cfff-finetuning
+  old_slug: 在CFFF云平台使用LLaMA_Factory部署及微调Qwen7B
+  en_title: Fine-tuning Qwen2.5-7B with LLaMA-Factory on CFFF
+  summary: 从云端模型部署到自我认知数据集构建与 SFT 微调的完整记录。

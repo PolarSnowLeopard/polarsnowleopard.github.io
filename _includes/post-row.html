@@ -1,0 +1,4 @@
+<article class="post-row" data-search="{{ post.title | append: ' ' | append: post.summary | append: ' ' | append: post.tags | join: ' ' | escape }}">
+  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+  <div><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.summary }}</p><div class="post-tags">{% for tag in post.tags %}<a href="{{ '/' | append: page.lang | append: '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</div></div>
+</article>

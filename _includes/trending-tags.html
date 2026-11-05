@@ -1,0 +1,3 @@
+{% assign locale = 'en' %}{% if include.lang == 'zh-CN' %}{% assign locale = 'zh' %}{% endif %}
+{% assign posts = site.posts | where: 'lang', locale %}{% assign tags = '' | split: ',' %}{% for post in posts %}{% assign tags = tags | concat: post.tags %}{% endfor %}{% assign tags = tags | uniq | sort_natural %}
+<section><h2 class="panel-heading">{{ site.data.locales[include.lang].panel.trending_tags }}</h2><div class="d-flex flex-wrap mt-3 mb-1 me-3">{% for tag in tags limit:10 %}<a class="post-tag btn btn-outline-primary" href="{{ '/' | append: locale | append: '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</div></section>

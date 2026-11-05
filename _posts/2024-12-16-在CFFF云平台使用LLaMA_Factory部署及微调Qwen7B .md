@@ -25,22 +25,26 @@ author: PolarSnowLeopard
 
 > 安装依赖时需要管理员权限
 
+{% raw %}
 ```sh
 git clone --depth 1 https://github.com/hiyouga/LLaMA-Factory.git
 cd LLaMA-Factory
 sudo pip install -e ".[torch,metrics]"
 ```
+{% endraw %}
 
 配置一下Model Scope下载模型的环境
 
+{% raw %}
 ```sh
 export USE_MODELSCOPE_HUB=1
 # 更改模型缓存地址
-export MODELSCOPE_CACHE=/cpfs01/projects-SSD/cfff-d4f7bbbfa159_SSD/zfy_20301030034/modelscope
+export MODELSCOPE_CACHE=/path/to/project/modelscope
 pip install modelscope vllm
 # 安装vllm时可能导致进程killed，需要降低内存安装
 # pip install modelscope vllm --no-cache-dir
 ```
+{% endraw %}
 
 
 
@@ -48,19 +52,23 @@ pip install modelscope vllm
 
 在`LLaMa-Factory`目录下新建一个`model_download.py`脚本，内容如下：
 
+{% raw %}
 ```python
 #模型下载
 from modelscope import snapshot_download
 model_dir = snapshot_download('Qwen/Qwen2.5-7B-Instruct')
 ```
+{% endraw %}
 
 命令行中运行该脚本，开始模型下载：
 
+{% raw %}
 ```sh
 python model_download.py
 ```
+{% endraw %}
 
-模型下载好会被存在`/cpfs01/projects-SSD/cfff-d4f7bbbfa159_SSD/zfy_20301030034/models/modelscope`目录下。
+模型下载好会被存在`/path/to/project/models/modelscope`目录下。
 
 
 
@@ -68,22 +76,24 @@ python model_download.py
 
 在`LLaMa-Factory`目录下新建一个`run.sh`脚本，内容如下：
 
+{% raw %}
 ```sh
 CUDA_VISIBLE_DEVICES=0 python src/webui.py \
-    --model_name_or_path /cpfs01/projects-SSD/cfff-d4f7bbbfa159_SSD/zfy_20301030034/models/modelscope/hub/Qwen/Qwen2___5-7B-Instruct \
+    --model_name_or_path /path/to/project/models/modelscope/hub/Qwen/Qwen2___5-7B-Instruct \
     --template qwen \
     --infer_backend vllm \
 	--vllm_enforce_eager
 # 默认端口为7860
 ```
+{% endraw %}
 
-即可启动webui界面。利用autodl提供的ssh隧道工具，即可在本地访问云服务器的7860端口。修改下图中的配置，点���加载模型，即可完成部署。
+即可启动webui界面。利用autodl提供的ssh隧道工具，即可在本地访问云服务器的7860端口。修改下图中的配置，点击加载模型，即可完成部署。
 
-![webui](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/LLaMA-Factory webui.png)
+![webui]({{ '/assets/images/posts/qwen-cfff/webui.png' | relative_url }})
 
 加载完成后，问一下模型他是谁，可以看到他认为自己是阿里云开发的通义千问。
 
-![image-20241216153917516](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/qwen自我认知.png)
+![image-20241216153917516]({{ '/assets/images/posts/qwen-cfff/identity-before.png' | relative_url }})
 
 
 
@@ -93,12 +103,13 @@ CUDA_VISIBLE_DEVICES=0 python src/webui.py \
 
 使用[自我认知微调数据集 · 数据集](https://www.modelscope.cn/datasets/swift/self-cognition/)对Qwen-7B-Instruct进行SFT微调。
 
-该自我认知数据集由modelsope swift创建, 可以通过将通配符进行替换：{{NAME}}、{{AUTHOER}}，来创建属于自己大模型的自我认知数据集，总共108条。
+该自我认知数据集由modelsope swift创建, 可以通过将通配符进行替换：{% raw %}{{NAME}}、{{AUTHOR}}{% endraw %}，来创建属于自己大模型的自我认知数据集，总共108条。
 
-![image-20241216151808298](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/modelscope自我认知数据集.png)
+![image-20241216151808298]({{ '/assets/images/posts/qwen-cfff/dataset.png' | relative_url }})
 
 不过，该数据集中指令对是以jsonl格式存储的，不符合LLaMA-Factory微调数据集的格式，因此我们首先需要对数据集进行格式的转换。我让cursor给我写了个Python脚本，在进行格式转换的同时顺便进行了通配符的替换。转换后的数据集符合Alpaca格式（详见[LLaMA-Factory/data/README_zh.md ](https://github.com/hiyouga/LLaMA-Factory/blob/main/data/README_zh.md)）
 
+{% raw %}
 ```python
 import json
 
@@ -152,9 +163,11 @@ if __name__ == '__main__':
     main()
 
 ```
+{% endraw %}
 
 完成转换后的`self_cognition.json`中的数据大概长这样：
 
+{% raw %}
 ```json
 [
     {
@@ -167,9 +180,11 @@ if __name__ == '__main__':
     ....
 ]
 ```
+{% endraw %}
 
 此外，修改一下`dataset_info.json`中的数据集元信息：
 
+{% raw %}
 ```json
 {
     "self_cognition": {
@@ -184,23 +199,24 @@ if __name__ == '__main__':
     }
 }
 ```
+{% endraw %}
 
-完成修改后，将`self_cognition.json`和`dataset_info.json`两个文件上传到云实例。我放在了`/cpfs01/projects-SSD/cfff-d4f7bbbfa159_SSD/zfy_20301030034/modelscope/hub/datasets/self_cognition`路径下。
+完成修改后，将`self_cognition.json`和`dataset_info.json`两个文件上传到云实例。我放在了`/path/to/project/modelscope/hub/datasets/self_cognition`路径下。
 
 ### 2. 设置微调参数并进行训练
 
-由于对LLM的训练不是很了解，因此大部分参数我都使用的，默认值。主要是设置一下数据集路径，然后把���练轮数调成了`100`（默认的3没有收敛，可能是因为这个数据集只有108条数据，有点少）
+由于对LLM的训练不是很了解，因此大部分参数我都使用的，默认值。主要是设置一下数据集路径，然后把训练轮数调成了`100`（默认的3没有收敛，可能是因为这个数据集只有108条数据，有点少）
 
-![image-20241216153134999](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/微调设置.png)
+![image-20241216153134999]({{ '/assets/images/posts/qwen-cfff/training-settings.png' | relative_url }})
 
-![train_loss](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/train_loss.png)
+![train_loss]({{ '/assets/images/posts/qwen-cfff/training-loss.png' | relative_url }})
 
 ### 3. 推理
 
 训练完成后，切换至`chat`选项卡，选择"检查点路径"后加载模型，就可以和微调之后的模型对话了
 
-![image-20241216153551256](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/微调后推理设置.png)
+![image-20241216153551256]({{ '/assets/images/posts/qwen-cfff/inference-settings.png' | relative_url }})
 
 问一下模型他是谁，可以看到他认为自己是瀚海雪豹开发的小猫而不是阿里云开发的通义千问，这说明我们的微调成功了。
 
-![image-20241216153705014](https://lhcos-84055-1317429791.cos.ap-shanghai.myqcloud.com/博客/LLaMA-Factory/微调后自我认知.png)
+![image-20241216153705014]({{ '/assets/images/posts/qwen-cfff/identity-after.png' | relative_url }})

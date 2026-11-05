@@ -1,0 +1,3 @@
+<link rel="stylesheet" href="{{ '/assets/css/bilingual.css' | relative_url }}">
+<link rel="alternate" hreflang="{{ page.lang | default: 'en' }}" href="{{ page.url | absolute_url }}">
+{% if page.alternate_url %}<link rel="alternate" hreflang="{% if page.lang == 'zh' %}en{% else %}zh{% endif %}" href="{{ page.alternate_url | absolute_url }}">{% endif %}

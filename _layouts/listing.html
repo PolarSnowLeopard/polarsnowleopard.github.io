@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign t = site.data.i18n[page.lang] %}{% assign posts = site.posts | where: 'lang', page.lang %}
+<h1 class="dynamic-title">{{ page.title }}</h1>
+{% include language-switch.html %}
+{% if page.view == 'archives' %}
+<div id="archives" class="pl-xl-3">
+{% assign groups = posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for group in groups %}<time class="year lead d-block">{{ group.name }}</time><ul class="list-unstyled">{% for post in group.items %}<li><span class="date day">{{ post.date | date: '%d' }}</span><span class="date month small text-muted ms-1">/ {{ post.date | date: '%m' }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}</ul>{% endfor %}
+</div>
+{% else %}
+{% assign terms = '' | split: ',' %}{% for post in posts %}{% assign terms = terms | concat: post[page.view] %}{% endfor %}{% assign terms = terms | uniq | sort_natural %}
+<div id="tags" class="d-flex flex-wrap mx-xl-2">{% for term in terms %}<div><a class="tag" href="#{{ term | slugify }}">{{ term }}</a></div>{% endfor %}</div>
+{% for term in terms %}<section class="taxonomy-group" id="{{ term | slugify }}"><h2><i class="{% if page.view == 'categories' %}far fa-folder-open{% else %}fas fa-tag{% endif %} me-2" aria-hidden="true"></i>{{ term }}</h2><ul class="list-unstyled">{% for post in posts %}{% if post[page.view] contains term %}<li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endif %}{% endfor %}</ul></section>{% endfor %}
+{% endif %}

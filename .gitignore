@@ -1,7 +1,6 @@
 # Bundler cache
 .bundle
-vendor
-Gemfile.lock
+/vendor/
 
 # Jekyll cache
 .jekyll-cache
@@ -13,7 +12,6 @@ _site
 
 # NPM dependencies
 node_modules
-package-lock.json
 
 # IDE configurations
 .idea
@@ -25,3 +23,6 @@ package-lock.json
 # Misc
 _sass/dist
 assets/js/dist
+
+# Local visual checks
+output/
