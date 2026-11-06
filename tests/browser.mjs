@@ -20,10 +20,15 @@ try {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow: ${device} ${path}`);
         assert(await page.locator('#sidebar').count(), 'Missing Chirpy sidebar');
         assert(await page.locator('link[href*="jekyll-theme-chirpy.css"]').count(), 'Missing Chirpy styles');
+        assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'), await page.locator('#avatar img').getAttribute('src'), 'Tab icon differs from avatar');
         await page.screenshot({ path: `output/chirpy/${device}-${path.split('/').filter(Boolean).join('-')}.png`, fullPage: true });
       }
       await page.goto(`${base}/${lang}/blog/`);
-      assert.equal(await page.locator('#post-list .card-wrapper').count(), 4);
+      const articleResponse = await page.request.get(`${base}/${lang}/search.json`);
+      assert(articleResponse.ok(), 'Cannot load article index');
+      const articles = await articleResponse.json();
+      const listed = await page.locator('#post-list a.post-preview').evaluateAll(links => links.map(link => link.getAttribute('href')));
+      assert.deepEqual(listed.sort(), articles.map(article => article.url).sort(), 'Blog list differs from article index');
       if (device !== 'desktop') await page.locator('#search-trigger').click();
       await page.locator('#search-input').fill('tiktoken');
       await page.locator('#search-results h2 a').first().waitFor();

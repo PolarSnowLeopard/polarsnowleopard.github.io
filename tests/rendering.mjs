@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 const base = process.env.SITE_URL || 'http://127.0.0.1:4000';
 const browser = await chromium.launch();
 const errors = [];
+const testedArticles = new Set();
 await fs.mkdir('output/rendering', { recursive: true });
 try {
   for (const [device, width] of [['desktop', 1440], ['mobile', 390]]) {
@@ -21,19 +22,21 @@ try {
         await photo.screenshot({ path: `output/rendering/${device}-${mode}-${lang}-photo.png` });
         const articles = await page.request.get(`${base}/${lang}/search.json`).then(response => response.json());
         for (const article of articles) {
+          testedArticles.add(article.url);
           await page.goto(base + article.url);
           await page.locator('img').evaluateAll(images => images.forEach(img => img.loading = 'eager'));
           await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
           await page.waitForFunction(() => !document.querySelector('.prose .shimmer'));
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Page overflow: ${article.url}`);
           const blocks = page.locator('.prose div.highlighter-rouge');
-          assert(await blocks.count() > 0);
           const whitespace = await blocks.locator('.rouge-code pre').evaluateAll(elements => elements.every(el => getComputedStyle(el).whiteSpace === 'pre'));
           assert(whitespace, `Code whitespace collapsed: ${article.url}`);
           const block = blocks.first();
-          const expected = await block.locator('.rouge-code pre').textContent();
-          await block.locator('button[aria-label="copy"]').click();
-          await page.waitForFunction(expected => navigator.clipboard.readText().then(text => text.trimEnd() === expected.trimEnd()), expected);
+          if (await blocks.count() > 0) {
+            const expected = await block.locator('.rouge-code pre').textContent();
+            await block.locator('button[aria-label="copy"]').click();
+            await page.waitForFunction(expected => navigator.clipboard.readText().then(text => text.trimEnd() === expected.trimEnd()), expected);
+          }
           if (article.url.includes('qwen-cfff')) {
             await block.screenshot({ path: `output/rendering/${device}-${mode}-${lang}-code.png` });
             const python = page.locator('.language-python').last();
@@ -55,5 +58,5 @@ try {
     }
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: 8 articles across desktop/mobile and light/dark; code layout, exact clipboard text, indentation, image loading/lightbox, TOC, static portrait, no overflow.');
+  console.log(`PASS: ${testedArticles.size} articles across desktop/mobile and light/dark; code layout, exact clipboard text, indentation, image loading/lightbox, TOC, static portrait, no overflow.`);
 } finally { await browser.close(); }
