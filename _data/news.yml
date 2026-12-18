@@ -1,3 +1,6 @@
+- date: '2026-12'
+  en: 'Two papers I co-first-authored were accepted to <strong>ICLR 2027</strong>: RPMem on long-term agent memory and UNICORNS on how 3D language models use scene evidence.'
+  zh: '我以共同一作参与的两篇论文被 <strong>ICLR 2027</strong> 录用，分别研究智能体长期记忆（RPMem）和三维大语言模型对场景证据的利用（UNICORNS）。'
 - date: '2026-05'
   en: 'Presented our paper <em>Uncertainty-aware Prototype Learning with Variational Inference for Few-shot Point Cloud Segmentation</em> as an oral talk at <strong>ICASSP 2026</strong> in Barcelona, Spain.'
   zh: '在西班牙巴塞罗那举办的 <strong>ICASSP 2026</strong> 上，口头报告了我们的论文 <em>Uncertainty-aware Prototype Learning with Variational Inference for Few-shot Point Cloud Segmentation</em>。'

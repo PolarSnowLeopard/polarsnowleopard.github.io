@@ -1,6 +1,6 @@
 # Fanyu Zhao: academic homepage and blog
 
-One Jekyll source repository for the English and Chinese academic homepage and technical blog, using the original Chirpy 7.1.1 theme. The blog keeps Chirpy's sidebar, article cards, reading layout, search, image lightbox, code-copy controls, and light/dark mode. The academic homepage is integrated into the same theme. Overrides add language-aware navigation, content filtering, and shared profile data.
+One Jekyll repository hosts the English and Chinese academic homepage and technical blog. The homepage uses a standalone layout and stylesheet. The blog keeps Chirpy 7.1.1's sidebar, article cards, reading layout, search, image lightbox and code-copy controls. Both share language navigation and color preferences.
 
 ## 中文维护指南
 
@@ -53,7 +53,9 @@ export all_proxy=http://127.0.0.1:7890
 | 内容 | 修改位置 |
 | --- | --- |
 | 个人资料、研究方向、教育及实习经历 | `_data/profile.yml` |
+| 独立学术主页布局与样式 | `_layouts/academic.html`、`assets/css/academic.css`；博客继续使用 Chirpy |
 | 论文标题、作者顺序、状态和链接 | `_data/publications.yml` |
+| 论文配图 | 原图放在 `assets/images/papers/`，论文记录中填写 `figure` 路径及 `caption.zh`、`caption.en` |
 | 新闻和项目 | `_data/news.yml`、`_data/projects.yml` |
 | 导航和界面用语 | `_data/i18n.yml` |
 | 侧栏头像和浏览器标签页图标 | `_config.yml` 的 `avatar`，当前图片为 `assets/img/github-avatar.jpg` |

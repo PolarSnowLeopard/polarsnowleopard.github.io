@@ -1,4 +1,9 @@
 - name: RPMem
+  url: https://quark-medical.github.io/RPMem/
+  resources:
+    - { en: Paper, zh: 论文, url: 'https://arxiv.org/abs/2609.23466' }
+    - { en: Code, zh: 代码, url: 'https://github.com/Quark-Medical/RPMem' }
+    - { en: Dataset, zh: 数据集, url: 'https://huggingface.co/datasets/PolarSnowLeopard/RPMem-data' }
   en: Recurrent parametric memory for LLM agents. I led method design, implementation, experiments, and paper writing, compiling cross-session experience into fixed-size LoRA states.
   zh: 面向 LLM 智能体的递归参数化记忆。我主导方法设计、系统实现、实验评测及论文撰写，将跨会话经验编译为固定尺寸的 LoRA 状态。
 - name: MemCalib

@@ -1,4 +1,6 @@
 en:
+  theme: Switch color theme
+  top: Back to top
   name: Fanyu Zhao
   other_name: 赵梵宇
   home: Home
@@ -25,6 +27,8 @@ en:
   untranslated: An English translation is not available yet.
   skip: Skip to content
 zh:
+  theme: 切换明暗模式
+  top: 返回顶部
   name: 赵梵宇
   other_name: Fanyu Zhao
   home: 主页

@@ -18,9 +18,15 @@ try {
         await page.locator('img').evaluateAll(images => images.forEach(image => image.loading = 'eager'));
         await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow: ${device} ${path}`);
+        if (path === `/${lang}/`) {
+          assert.equal(await page.locator('#sidebar').count(), 0);
+          assert(await page.locator('header nav #academic-mode').count());
+          assert(await page.locator('link[rel="icon"]').getAttribute('href'));
+        } else {
         assert(await page.locator('#sidebar').count(), 'Missing Chirpy sidebar');
         assert(await page.locator('link[href*="jekyll-theme-chirpy.css"]').count(), 'Missing Chirpy styles');
         assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'), await page.locator('#avatar img').getAttribute('src'), 'Tab icon differs from avatar');
+        }
         await page.screenshot({ path: `output/chirpy/${device}-${path.split('/').filter(Boolean).join('-')}.png`, fullPage: true });
       }
       await page.goto(`${base}/${lang}/blog/`);
