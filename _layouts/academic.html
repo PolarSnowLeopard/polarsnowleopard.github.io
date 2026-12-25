@@ -29,7 +29,7 @@ layout: compress
 <ol class="publications">{% for paper in site.data.publications %}
   {% unless paper.public %}{% continue %}{% endunless %}
   <li{% if paper.id %} id="paper-{{ paper.id }}"{% endif %}>
-    {% if paper.figure %}<a class="paper-figure" href="{{ paper.figure | relative_url }}"><img src="{{ paper.figure | relative_url }}" alt="{{ paper.caption[page.lang] | escape }}" loading="lazy"></a>{% endif %}
+    {% if paper.figure %}<a class="paper-figure" href="{{ paper.figure | relative_url }}"><img src="{{ paper.thumbnail | default: paper.figure | relative_url }}" alt="{{ paper.caption[page.lang] | escape }}" loading="lazy"></a>{% endif %}
     <div>
       <h3>{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
       <p>{{ paper.authors }}</p>

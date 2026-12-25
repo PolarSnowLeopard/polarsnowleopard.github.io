@@ -19,8 +19,9 @@
   status: accepted
 - title: 'MCC-GCN: An Interpretable Graph Learning Framework for Multicomponent Crystal Classification and Discovery'
   id: mcc-gcn
-  figure: /assets/images/papers/mcc.png
-  caption: { en: Learning curves, zh: 学习曲线 }
+  figure: /assets/images/papers/mcc-framework.png
+  thumbnail: /assets/images/papers/mcc-model.png
+  caption: { en: 'Figure 1: MCC-GCN framework for multicomponent crystal prediction', zh: '图 1：MCC-GCN 多组分晶体预测框架' }
   authors: 'Y. Deng, <strong>F. Zhao</strong>, X. Zhou, et al.'
   venue: Journal of Controlled Release (Accepted)
   public: true
@@ -52,8 +53,8 @@
   public: true
   status: accepted
 - title: 'MemCalib: Benchmarking and Optimizing Memory Use in LLM Agents'
-  figure: /assets/images/papers/memcalib.png
-  caption: { en: 'Figure 1: MemCalib benchmark construction', zh: '图 1：MemCalib 评测集构建流程' }
+  figure: /assets/images/papers/memcalib-v3-fig1.png
+  caption: { en: 'Figure 1: Memory use and optimization', zh: '图 1：智能体的记忆使用与优化' }
   authors: 'R. Cao*, <strong>F. Zhao*</strong>, F. Yao, L. Dong, J. Xu, Y. Zhao, H. Zhang, L. Xiao.'
   url: https://arxiv.org/abs/2609.24259
   venue: arXiv 2026
