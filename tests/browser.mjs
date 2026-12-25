@@ -22,6 +22,14 @@ try {
           assert.equal(await page.locator('#sidebar').count(), 0);
           assert(await page.locator('header nav #academic-mode').count());
           assert(await page.locator('link[rel="icon"]').getAttribute('href'));
+          const figure = page.locator('.paper-figure').first();
+          await figure.click();
+          const viewer = page.locator('#figure-viewer');
+          assert(await viewer.isVisible());
+          assert.equal(await viewer.locator('img').getAttribute('src'), await figure.evaluate(link => link.href));
+          await page.keyboard.press('Escape');
+          assert(await viewer.isHidden());
+          await page.evaluate(() => window.scrollTo(0, 0));
         } else {
         assert(await page.locator('#sidebar').count(), 'Missing Chirpy sidebar');
         assert(await page.locator('link[href*="jekyll-theme-chirpy.css"]').count(), 'Missing Chirpy styles');

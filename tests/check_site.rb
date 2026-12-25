@@ -9,7 +9,11 @@ require 'kramdown-parser-gfm'
 root = File.expand_path(ARGV[0] || '_site')
 prefix = ENV.fetch('BASEURL', '')
 errors = []
-publication_count = YAML.load_file('_data/publications.yml').length
+publications = YAML.load_file('_data/publications.yml')
+visible, hidden = publications.partition { |paper| paper['public'] == true }
+hidden.each do |paper|
+  errors << "Unlisted figure in build: #{paper['figure']}" if paper['figure'] && File.file?(root + paper['figure'])
+end
 post_languages = Dir.glob('_posts/**/*.md').map do |file|
   frontmatter = File.read(file).match(/\A---\s*\n(.*?)\n---\s*\n/m)
   YAML.safe_load(frontmatter[1], permitted_classes: [Date, Time]).fetch('lang', 'zh')
@@ -55,7 +59,8 @@ files.each do |file|
 end
 %w[en zh].each do |lang|
   homepage = Nokogiri::HTML(File.read("#{root}/#{lang}/index.html"))
-  errors << "Wrong publication count: #{lang}" unless homepage.css('.publications li').size == publication_count
+  titles = homepage.css('.publications li h3').map { |title| title.text.strip }
+  errors << "Wrong public papers: #{lang}" unless titles == visible.map { |paper| paper['title'] }
   feed = Nokogiri::XML(File.read("#{root}/#{lang}/feed.xml")) { |config| config.strict }
   errors << "Wrong feed count: #{lang}" unless feed.xpath('//*[local-name()="entry"]').size == [post_languages.count(lang), 20].min
   Dir.glob("#{root}/#{lang}/posts/*/index.html").each do |file|

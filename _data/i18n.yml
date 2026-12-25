@@ -1,4 +1,7 @@
 en:
+  project_page: Project
+  close_figure: Close figure
+  original_figure: Open full size
   theme: Switch color theme
   top: Back to top
   name: Fanyu Zhao
@@ -27,6 +30,9 @@ en:
   untranslated: An English translation is not available yet.
   skip: Skip to content
 zh:
+  project_page: 项目主页
+  close_figure: 关闭图片
+  original_figure: 查看原图
   theme: 切换明暗模式
   top: 返回顶部
   name: 赵梵宇

@@ -1,30 +1,47 @@
 - title: 'RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents'
+  id: rpmem
+  project: RPMem
   figure: /assets/images/papers/rpmem.png
   caption: { en: RPMem overview, zh: RPMem 方法概览 }
   authors: '<strong>F. Zhao*</strong>, R. Cao*, L. Dong, F. Yao, J. Xu, G. Jiang, Y. Li, Y. Zhao, H. Zhang.'
   url: https://arxiv.org/abs/2609.23466
   venue: ICLR 2027
+  public: true
   status: accepted
 - title: 'Do 3D Large Language Models Really Use 3D Evidence?'
+  id: unicorns
   figure: /assets/images/papers/evidence.png
   caption: { en: 'Figure 1: 3D scene evidence versus language priors', zh: '图 1：三维场景证据与语言先验的对比' }
   authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, H. Zhang, Y. Lin, Y. Hou, B. Wu, R. Cao, L. Xiao, Y. Li.'
   url: https://arxiv.org/abs/2610.24447
   venue: ICLR 2027
+  public: true
+  status: accepted
+- title: 'MCC-GCN: An Interpretable Graph Learning Framework for Multicomponent Crystal Classification and Discovery'
+  id: mcc-gcn
+  figure: /assets/images/papers/mcc.png
+  caption: { en: Learning curves, zh: 学习曲线 }
+  authors: 'Y. Deng, <strong>F. Zhao</strong>, X. Zhou, et al.'
+  venue: Journal of Controlled Release (Accepted)
+  public: true
   status: accepted
 - title: 'Uncertainty-aware Prototype Learning with Variational Inference for Few-shot Point Cloud Segmentation'
+  id: upl
   url: https://arxiv.org/abs/2603.19757
   figure: /assets/images/papers/upl.png
   caption: { en: 'Figure 1: UPL framework overview', zh: '图 1：UPL 原型学习框架' }
   authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, Y. Li.'
   venue: ICASSP 2026 (Oral)
+  public: true
   status: accepted
 - title: 'HOP3D: Learning Hierarchical Orthogonal Prototypes for Generalized Few-Shot 3D Point Cloud Segmentation'
+  id: hop3d
   url: https://arxiv.org/abs/2603.19788
   figure: /assets/images/papers/hop3d.png
   caption: { en: Qualitative point cloud segmentation results, zh: 点云分割结果对比 }
   authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, Z. Zhang, S. Wu, Y. Lin, Y. Li.'
   venue: ICME 2026
+  public: true
   status: accepted
 - title: 'Population Pharmacokinetics and Thrombocytopenia Risk Assessment of Linezolid in Liver Transplant Recipients'
   url: https://doi.org/10.1093/jac/dkaf147
@@ -32,25 +49,25 @@
   caption: { en: 'Figure 3: Exposure-response relationship and forest plot for linezolid-associated thrombocytopenia', zh: '图 3：利奈唑胺相关血小板减少的暴露–反应关系及森林图' }
   authors: 'X. Shi*, W. Yang*, <strong>F. Zhao</strong>, et al.'
   venue: Journal of Antimicrobial Chemotherapy, 2025
+  public: true
   status: accepted
-- title: 'MCC-GCN: Leveraging Graph Convolutional Networks for Multicomponent Crystal Classification'
-  figure: /assets/images/papers/mcc.png
-  caption: { en: Learning curves, zh: 学习曲线 }
-  authors: 'Y. Deng, <strong>F. Zhao</strong>, X. Zhou, et al.'
-  venue: Nature Methods
-  status: review
 - title: 'MemCalib: Benchmarking and Optimizing Memory Use in LLM Agents'
   figure: /assets/images/papers/memcalib.png
   caption: { en: 'Figure 1: MemCalib benchmark construction', zh: '图 1：MemCalib 评测集构建流程' }
-  authors: 'R. Cao*, <strong>F. Zhao*</strong>, F. Yao, L. Dong, J. Xu, G. Jiang, Y. Zhao, H. Zhang, L. Xiao.'
+  authors: 'R. Cao*, <strong>F. Zhao*</strong>, F. Yao, L. Dong, J. Xu, Y. Zhao, H. Zhang, L. Xiao.'
+  url: https://arxiv.org/abs/2609.24259
+  venue: arXiv 2026
+  public: true
   status: submitted
 - title: 'Uncertainty Gates the Gradient: Adaptive Updates for Generalized Few-Shot 3D Segmentation'
   figure: /assets/images/papers/uga.png
   caption: { en: 'Figure 2: UGA pseudo-label filtering and gradient gating', zh: '图 2：UGA 伪标签过滤与梯度门控' }
   authors: 'Y. Zhao*, <strong>F. Zhao*</strong>, S. Wu, H. Zhang, R. Cao, Y. Li.'
+  public: false
   status: submitted
 - title: 'AMQ-Bench: Agent-Oriented MCP Quality Benchmark'
   figure: /assets/images/papers/amq.png
   caption: { en: MCP service evaluation pipeline, zh: MCP 服务评测流程 }
   authors: '<strong>F. Zhao*</strong>, Y. Zhao, H. Zhang, Y. Lin, S. Wu, R. Cao, Y. Li.'
+  public: false
   status: submitted

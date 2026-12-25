@@ -44,4 +44,4 @@ defaults:
       lang: zh
       historical: true
       toc: true
-exclude: [vendor, tools, tests, node_modules, package.json, package-lock.json, Gemfile, Gemfile.lock, README.md, AGENTS.md, LICENSE, _tabs, .devcontainer, .vscode, output, assets/404.html, assets/feed.xml, assets/robots.txt, assets/js/data/search.json]
+exclude: [vendor, tools, tests, node_modules, package.json, package-lock.json, Gemfile, Gemfile.lock, README.md, AGENTS.md, LICENSE, _tabs, .devcontainer, .vscode, output, assets/404.html, assets/feed.xml, assets/robots.txt, assets/js/data/search.json, assets/images/papers/amq.png, assets/images/papers/uga.png]

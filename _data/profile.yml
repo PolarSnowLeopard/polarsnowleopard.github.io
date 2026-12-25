@@ -4,19 +4,19 @@ scholar: https://scholar.google.com/citations?user=pqDZSSUAAAAJ
 photo: /assets/images/profile/fanyu.jpg
 en:
   role: PhD student, Fudan University
-  interests: LLM Agents · 3D Point Cloud Segmentation
+  interests: Long-term Memory and Continual Learning for LLM Agents · 3D Vision and Multimodal Reasoning · AI for Healthcare and Drug Development
   bio: >-
-    I am a first-year doctoral student in Electronic Information at <a href="https://www.fudan.edu.cn/">Fudan University</a>, advised by <a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">Assoc. Prof. Yinsheng Li</a>. I have been in Fudan's integrated master's-doctoral program since 2024 and received my B.S. in Pharmacy from Fudan University in 2024.
+    I am a first-year PhD student in Electronic Information at <a href="https://www.fudan.edu.cn/">Fudan University</a>, advised by <a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">Assoc. Prof. Yinsheng Li</a>. I joined Fudan’s integrated master’s and doctoral program after earning my B.S. in Pharmacy there in 2024. I am currently interning at Alibaba’s Qwen division.
   research: >-
-    My research focuses on <strong>LLM Agents</strong> and <strong>3D point cloud segmentation</strong>, with recent work on long-term agent memory and model post-training.
-  internship: >-
-    Since May 2026, I have been an algorithm intern with the medical foundation model team in Alibaba's Qwen division, working on on-policy distillation for medical dialogue models and long-term agent memory.
+    My research focuses on <strong>long-term memory and continual learning for LLM agents</strong>. I aim to build agents that learn from sustained interactions with users and their environments and turn that experience into lasting knowledge and skills. I study both parametric and external memory, with a particular interest in how memories form, evolve, and shape future decisions. I have also worked on 3D vision and multimodal reasoning.
+  interdisciplinary: >-
+    Drawing on my background in pharmacy, I am also interested in <strong>AI for healthcare and pharmaceutical sciences</strong>, particularly in applying recent advances in AI to clinical practice and drug development.
 zh:
   role: 复旦大学 · 博士研究生
-  interests: LLM Agents · 3D 点云分割
+  interests: 大语言模型智能体的长期记忆与持续学习 · 三维视觉与多模态推理 · AI 在医疗与药物研发中的应用
   bio: >-
-    我是<a href="https://www.fudan.edu.cn/">复旦大学</a>电子信息专业博士一年级学生，导师为<a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">李银胜副教授</a>。2024 年起在复旦大学硕博连读，同年获得复旦大学药学学士学位。
+    我是<a href="https://www.fudan.edu.cn/">复旦大学</a>电子信息专业博士一年级学生，师从<a href="https://faculty.fudan.edu.cn/liyinsheng/zh_CN/">李银胜副教授</a>。2024 年，我获得复旦大学药学学士学位，随后留校硕博连读。目前，我在阿里巴巴千问事业部实习。
   research: >-
-    我的研究方向是 <strong>LLM Agents</strong> 和 <strong>3D 点云分割</strong>，近期主要关注智能体长期记忆与大模型后训练。
-  internship: >-
-    自 2026 年 5 月起，我在阿里巴巴千问事业部医疗基模团队担任算法实习生，参与医疗对话模型在线策略蒸馏与智能体长期记忆研究。
+    我的研究聚焦于<strong>大语言模型智能体的长期记忆与持续学习</strong>。我希望让智能体能够从与用户和环境的长期交互中不断积累经验，并将这些经验转化为持久的知识与能力。目前，我主要从参数化记忆与外部记忆两个角度开展研究，关注记忆的形成、演化及其对智能体决策的影响。我也曾从事三维视觉与多模态推理方面的研究。
+  interdisciplinary: >-
+    受药学背景的影响，我也对 <strong>AI 与医药科学的交叉研究</strong>抱有浓厚兴趣，希望将人工智能的最新进展应用于医疗健康与药物研发。
